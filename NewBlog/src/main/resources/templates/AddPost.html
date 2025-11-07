@@ -1,0 +1,13 @@
+<form th:action="@{/posts/add}" th:object="${post}" method="post">
+    <div>
+     <label>Заголовок</label>
+     <input type="text" id="title" th:field="*{title}" required/>
+    </div>
+    <div>
+        <label>Описание</label>
+        <input type="text" id="description" th:field="*{description}" required/>
+    </div>
+    <div>
+        <button type="submit">Создать пост</button>
+    </div>
+</form>

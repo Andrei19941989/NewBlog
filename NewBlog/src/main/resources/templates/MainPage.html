@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Все посты</title>
+</head>
+<body>
+<ul>
+    <li th:each="post:${posts}">
+        <span th:text="${post.id}">id</span>
+        <span th:text="${post.title}">title</span>
+        <span th:text="${post.description}">description</span>
+        <ul>
+            <li th:each="comment:${post.comments}">
+                <span th:text="${comment.author}">author</span>
+                <span th:text="${comment.text}">text</span>
+            </li>
+        </ul>
+        <form th:action="@{/comments/add}" th:object="${comment}" method="post">
+            <div>
+                <label>Автор</label>
+                <input type="text" id="author" th:field="*{author}" required/>
+            </div>
+            <div>
+                <label>Текст</label>
+                <input type="text" id="text" th:field="*{text}" required/>
+            </div>
+            <div>
+                <button type="submit">Создать коммент</button>
+            </div>
+        </form>
+    </li>
+</ul>
+<form th:action="@{/posts/formpost}" method="get">
+    <button type="submit">Добавить Пост</button>
+</form>
+</body>
+</html>
