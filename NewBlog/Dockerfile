@@ -1,12 +1,5 @@
-FROM gradle:8.5-jdk17 AS build
-WORKDIR /app
-COPY build.gradle settings.gradle ./
-RUN gradle build --parallel --configure-on-demand assemble
-COPY src ./src
-RUN gradle build -x test
+FROM eclipse-temurin:21-jdk-jammy AS build
+WORKDIR /
+COPY  build/libs/NewBlog-0.0.1-SNAPSHOT.jar /app/NewBlog-0.0.1-SNAPSHOT.jar
 
-FROM eclipse-temurin:17-jre-focal
-WORKDIR /app
-COPY --from=build /app/build/libs/*.jar app.jar
-EXPOSE 8080
-ENTRYPOINT ["java", "-jar", "app.jar"]
+CMD ["java", "-jar", "/app/NewBlog-0.0.1-SNAPSHOT.jar"]
