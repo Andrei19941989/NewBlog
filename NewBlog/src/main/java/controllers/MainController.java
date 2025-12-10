@@ -48,6 +48,13 @@ public class MainController {
         return  "redirect:/";
     }
 
+    @ResponseBody
+    @GetMapping("/posts/{id}")
+    public Post getPostById(@PathVariable int id)//PathVariable-нтоация значение переменной из самого пути(GetMapping)
+    {
+        return postRepository.findById(id).get();
+
+    }
 
 
 }

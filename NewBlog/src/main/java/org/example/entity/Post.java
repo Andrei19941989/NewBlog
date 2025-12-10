@@ -31,6 +31,12 @@ public class Post {
     {
 
     }
+    public Post(String title,String description,int id)
+    {
+        this.title=title;
+        this.description=description;
+        this.id=id;
+    }
 
 
 }
